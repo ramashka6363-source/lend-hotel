@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-title: clamp(2rem, 4vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.02em;
+
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-muted: var(--app-surface-muted);
+  --color-ink: var(--app-ink);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-ink-faint: var(--app-ink-faint);
+  --color-pine: var(--app-pine);
+  --color-pine-dark: var(--app-pine-dark);
+  --color-pine-soft: var(--app-pine-soft);
+  --color-clay: var(--app-clay);
+  --color-clay-dark: var(--app-clay-dark);
+  --color-clay-soft: var(--app-clay-soft);
+  --color-sand: var(--app-sand);
+  --color-line: var(--app-line);
+  --color-line-strong: var(--app-line-strong);
+  --color-focus: var(--app-focus);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-warning: var(--app-warning);
+  --color-warning-soft: var(--app-warning-soft);
+  --color-info: var(--app-info);
+  --color-info-soft: var(--app-info-soft);
+
+  --radius-card: 1.5rem;
+  --radius-field: 0.875rem;
+  --shadow-soft: 0 24px 60px -32px rgb(29 42 34 / 0.35);
+  --shadow-lift: 0 18px 36px -24px rgb(29 42 34 / 0.28);
+}
+
+/*
+ * Базовая (обычная) тема.
+ * Семантические токены позволяют на этапе тем переопределить значения
+ * для новогодней темы без изменения компонентов.
+ */
+:root {
+  color-scheme: light;
+
+  --app-canvas: #f6f1e7;
+  --app-surface: #fffdf8;
+  --app-surface-muted: #eee5d4;
+
+  --app-ink: #1d2a22;
+  --app-ink-muted: #566154;
+  --app-ink-faint: #687064;
+
+  --app-pine: #2a5744;
+  --app-pine-dark: #173126;
+  --app-pine-soft: #dce7dd;
+
+  --app-clay: #8a5a3b;
+  --app-clay-dark: #6f472d;
+  --app-clay-soft: #ecdfd1;
+  --app-sand: #d7b88b;
+
+  --app-line: #ded4c3;
+  --app-line-strong: #c6b8a2;
+  --app-focus: #2a6a52;
+
+  --app-danger: #a13a2a;
+  --app-danger-soft: #f8e5e0;
+  --app-success: #276046;
+  --app-success-soft: #e1efe5;
+  --app-warning: #8a5a12;
+  --app-warning-soft: #f7ecd8;
+  --app-info: #315f77;
+  --app-info-soft: #e2eef4;
+}
+
+/*
+ * Новогодняя тема: зимний лес, снег, тёплый золотистый свет,
+ * умеренные красные и золотые акценты.
+ * Включается атрибутом data-theme="new-year" на <html>.
+ */
+html[data-theme="new-year"] {
+  color-scheme: light;
+
+  --app-canvas: #f2f6f8;
+  --app-surface: #ffffff;
+  --app-surface-muted: #e3ebef;
+
+  --app-ink: #142520;
+  --app-ink-muted: #4c5f61;
+  --app-ink-faint: #647577;
+
+  --app-pine: #1e5645;
+  --app-pine-dark: #0e2b28;
+  --app-pine-soft: #d8e8e4;
+
+  --app-clay: #9a3f36;
+  --app-clay-dark: #7b2d27;
+  --app-clay-soft: #f1ddda;
+  --app-sand: #e2bd78;
+
+  --app-line: #cfdde2;
+  --app-line-strong: #b0c4ca;
+  --app-focus: #9b7527;
+
+  --app-danger: #9a3a34;
+  --app-danger-soft: #f7e3e0;
+  --app-success: #1f614d;
+  --app-success-soft: #e0efe9;
+  --app-warning: #8a611c;
+  --app-warning-soft: #f8eedb;
+  --app-info: #2f5f7a;
+  --app-info-soft: #e4eff5;
+
+  /* Тёплое свечение декоративных элементов новогодней темы */
+  --app-glow-warm: 226 189 120;
+  --app-glow-deep: 181 125 49;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--app-pine);
+    color: #fffdf8;
+  }
+
+  html[data-theme="new-year"] ::selection {
+    background-color: var(--app-clay);
+    color: #ffffff;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Морозный фон новогодней темы: лёгкие ледяные свечения и снежная пыль
+ * только на CSS-градиентах, без дополнительных изображений и запросов.
+ */
+html[data-theme="new-year"] body {
+  background-color: var(--app-canvas);
+  background-image:
+    radial-gradient(
+      ellipse 64% 32rem at 4% -3%,
+      rgb(255 255 255 / 0.95) 0%,
+      rgb(255 255 255 / 0) 72%
+    ),
+    radial-gradient(
+      ellipse 54% 30rem at 98% 4%,
+      rgb(201 228 243 / 0.72) 0%,
+      rgb(201 228 243 / 0) 74%
+    ),
+    radial-gradient(
+      ellipse 48% 28rem at 82% 100%,
+      rgb(255 236 198 / 0.42) 0%,
+      rgb(255 236 198 / 0) 76%
+    ),
+    radial-gradient(circle, rgb(255 255 255 / 0.85) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(183 214 232 / 0.42) 0 1.1px, transparent 1.6px);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-size: auto, auto, auto, 43px 43px, 67px 67px;
+  background-position: 0 0, 0 0, 0 0, 7px 11px, 29px 19px;
+}
+
+/*
+ * Морозное свечение в разделителях-цитатах и еловые веточки.
+ * Веточки скрыты в обычной теме и показываются только в новогодней.
+ */
+.quote-break-branch,
+.quote-break-mobile-branch {
+  display: none;
+}
+
+html[data-theme="new-year"] .quote-break {
+  background-image:
+    radial-gradient(
+      ellipse 55% 120% at 50% 50%,
+      rgb(255 255 255 / 0.75) 0%,
+      rgb(255 255 255 / 0) 75%
+    ),
+    radial-gradient(circle, rgb(183 214 232 / 0.32) 0 1px, transparent 1.5px);
+  background-size: auto, 39px 39px;
+  background-position: 0 0, 13px 9px;
+}
+
+html[data-theme="new-year"] .quote-break-branch {
+  display: inline-flex;
+}
+
+html[data-theme="new-year"] .quote-break-mobile-branch {
+  display: inline-flex;
+}
+
+@media (min-width: 640px) {
+  html[data-theme="new-year"] .quote-break-mobile-branch {
+    display: none;
+  }
+}
+
+/*
+ * Гирлянда в шапке: тонкая нить и 17 лампочек, декоративна и не перехватывает клики.
+ * Показывается только при data-theme="new-year"; на мобильных остаётся 9 лампочек.
+ */
+.garland {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  z-index: 1;
+  display: none;
+  height: 16px;
+  pointer-events: none;
+}
+
+html[data-theme="new-year"] .garland {
+  display: block;
+}
+
+.garland::before {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  border-radius: 9999px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(88 67 41 / 0.55) 0 6px,
+    rgb(154 63 54 / 0.45) 6px 9px
+  );
+  opacity: 0.8;
+}
+
+.garland-bulb {
+  position: absolute;
+  top: 3px;
+  width: 8px;
+  height: 11px;
+  margin-left: -4px;
+  border-radius: 50% 50% 46% 46% / 36% 36% 64% 64%;
+  background: radial-gradient(
+    circle at 38% 28%,
+    #fff9e8 0%,
+    var(--bulb-color) 42%,
+    var(--bulb-color-dark) 100%
+  );
+  box-shadow:
+    0 0 9px 1px var(--bulb-glow),
+    0 3px 5px rgb(20 37 32 / 0.18);
+  animation-name: garland-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.garland-bulb::before {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  content: "";
+  border-radius: 1px;
+  background: #6f5a3c;
+  transform: translateX(-50%);
+}
+
+.garland-bulb[data-tone="warm"] {
+  --bulb-color: #f6c66f;
+  --bulb-color-dark: #c98b2e;
+  --bulb-glow: rgb(246 198 111 / 0.8);
+}
+
+.garland-bulb[data-tone="red"] {
+  --bulb-color: #e06a5a;
+  --bulb-color-dark: #a53a31;
+  --bulb-glow: rgb(224 106 90 / 0.68);
+}
+
+.garland-bulb[data-tone="cream"] {
+  --bulb-color: #fff1d0;
+  --bulb-color-dark: #d4ad6a;
+  --bulb-glow: rgb(255 227 168 / 0.85);
+}
+
+@keyframes garland-twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+    filter: brightness(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+}
+
+@media (max-width: 639px) {
+  .garland-bulb:nth-child(even) {
+    display: none;
+  }
+}
+
+/*
+ * Тёплое свечение кнопок и карточек только в новогодней теме.
+ * Анимируются только тень/цвет; при reduced-motion переходы отключены.
+ */
+html[data-theme="new-year"] .theme-button {
+  box-shadow:
+    0 0 0 1px rgb(var(--app-glow-warm) / 0.28),
+    0 10px 24px -14px rgb(var(--app-glow-deep) / 0.65),
+    0 0 18px -6px rgb(var(--app-glow-warm) / 0.55);
+  transition-property: color, background-color, border-color, box-shadow,
+    text-decoration-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) {
+  html[data-theme="new-year"] .theme-button:hover:not(:disabled) {
+    box-shadow:
+      0 0 0 1px rgb(var(--app-glow-warm) / 0.55),
+      0 14px 32px -14px rgb(var(--app-glow-deep) / 0.72),
+      0 0 24px -6px rgb(var(--app-glow-warm) / 0.65);
+  }
+}
+
+html[data-theme="new-year"] .theme-card {
+  border-color: rgb(var(--app-glow-warm) / 0.55);
+  box-shadow:
+    0 0 0 1px rgb(var(--app-glow-warm) / 0.16),
+    0 22px 48px -30px rgb(30 86 69 / 0.5),
+    0 10px 32px -20px rgb(var(--app-glow-deep) / 0.5);
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+@media (hover: hover) {
+  html[data-theme="new-year"] .theme-card:hover {
+    box-shadow:
+      0 0 0 1px rgb(var(--app-glow-warm) / 0.26),
+      0 26px 54px -30px rgb(30 86 69 / 0.55),
+      0 14px 40px -20px rgb(var(--app-glow-deep) / 0.68);
+  }
+}
+
+html[data-theme="new-year"] .theme-card.theme-card-dark {
+  border-color: rgb(var(--app-glow-warm) / 0.32);
+  box-shadow:
+    0 0 0 1px rgb(var(--app-glow-warm) / 0.08),
+    0 18px 42px -24px rgb(var(--app-glow-warm) / 0.38),
+    0 0 30px -18px rgb(var(--app-glow-deep) / 0.8);
+}
+
+@media (hover: hover) {
+  html[data-theme="new-year"] .theme-card.theme-card-dark:hover {
+    border-color: rgb(var(--app-glow-warm) / 0.48);
+    box-shadow:
+      0 0 0 1px rgb(var(--app-glow-warm) / 0.16),
+      0 22px 46px -24px rgb(var(--app-glow-warm) / 0.5),
+      0 0 36px -18px rgb(var(--app-glow-deep) / 0.9);
+  }
+}
+
+/*
+ * Снегопад новогодней темы: 20 лёгких CSS-снежинок, без JS-цикла.
+ * Показывается только при data-theme="new-year"; при reduced-motion скрыт.
+ */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-theme="new-year"] .snowfall {
+  display: block;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #eaf3f8 68%, #d7e6ee 100%);
+  box-shadow: 0 0 6px rgb(148 184 202 / 0.55);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: var(--snow-opacity, 0.6);
+  }
+
+  90% {
+    opacity: var(--snow-opacity, 0.6);
+  }
+
+  100% {
+    transform: translate3d(var(--snow-drift, 0px), 115vh, 0);
+    opacity: 0;
+  }
+}
+
+/*
+ * Этап 8: лёгкие анимации появления, входа первого экрана, parallax
+ * и подъём карточек. Включаются только при prefers-reduced-motion: no-preference:
+ * при reduce контент сразу виден и статичен, без скрытия и смещений.
+ */
+.parallax-layer {
+  scale: 1.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  .reveal[data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+
+  .reveal[data-reveal-state="revealed"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  .parallax-layer[data-parallax-active="true"] {
+    translate: 0 var(--parallax-shift, 0px);
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .card-lift {
+    transition:
+      translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .card-lift:hover {
+    translate: 0 -0.25rem;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none !important;
+  }
+  .garland-bulb {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
